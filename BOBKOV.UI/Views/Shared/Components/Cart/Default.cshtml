@@ -1,0 +1,7 @@
+﻿@{
+	var total = (double)ViewData["total"];
+}
+
+<a asp-action="index" asp-controller="cart" class="navbar-text ms-auto">
+	@total руб <i class="fa-solid fa-cart-shopping"></i> (0)
+</a>
