@@ -1,16 +1,24 @@
 using System.Security.Claims;
 using BOBKOV.UI.Data;
+using BOBKOV.UI.Middleware;
 using BOBKOV.UI.Services;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 
 namespace BOBKOV.UI
 {
-    public class Program
+    public class Program //https://github.com/bobkovds-tech/BOBKOV.UI.git
     {
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            Log.Logger = new LoggerConfiguration()
+                .MinimumLevel.Debug()
+                .WriteTo.Console()
+                .WriteTo.File("logs/log.txt", rollingInterval: RollingInterval.Day)
+                .CreateLogger();
 
             // Add services to the container.
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ??
@@ -18,6 +26,8 @@ namespace BOBKOV.UI
 
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(connectionString));
+
+            //builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(""));
 
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
@@ -34,6 +44,10 @@ namespace BOBKOV.UI
             {
                 opt.AddPolicy("admin", p => p.RequireClaim(ClaimTypes.Role, "admin"));
             });
+
+            builder.Services.AddDistributedMemoryCache();
+            builder.Services.AddSession();
+
             builder.Services.AddSingleton<IEmailSender, NoOpEmailSender>();
 
             //builder.Services.AddTransient<IProductService, MemoryProductService>();
@@ -64,11 +78,17 @@ namespace BOBKOV.UI
             }
 
             app.UseHttpsRedirection();
+
+            app.UseLogger();
+
             app.UseRouting();
 
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
+            app.UseSession();
+
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")

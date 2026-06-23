@@ -9,6 +9,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOBKOV.Domain", "BOBKOV.Dom
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOBKOV.API", "BOBKOV.API\BOBKOV.API.csproj", "{6CC5B64D-D83E-468C-9B2B-A15BB03D2969}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOBKOV.Tests", "BOBKOV.Tests\BOBKOV.Tests.csproj", "{F1626815-F1BA-4112-9652-F175F7FCB11C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOBKOV.Blazor", "BOBKOV.Blazor\BOBKOV.Blazor.csproj", "{2676F126-4169-4730-8E47-BE25F59CAB9D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +31,14 @@ Global
 		{6CC5B64D-D83E-468C-9B2B-A15BB03D2969}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6CC5B64D-D83E-468C-9B2B-A15BB03D2969}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6CC5B64D-D83E-468C-9B2B-A15BB03D2969}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F1626815-F1BA-4112-9652-F175F7FCB11C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1626815-F1BA-4112-9652-F175F7FCB11C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1626815-F1BA-4112-9652-F175F7FCB11C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1626815-F1BA-4112-9652-F175F7FCB11C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2676F126-4169-4730-8E47-BE25F59CAB9D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2676F126-4169-4730-8E47-BE25F59CAB9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2676F126-4169-4730-8E47-BE25F59CAB9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2676F126-4169-4730-8E47-BE25F59CAB9D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,6 +1,4 @@
-﻿using System.Text.Json.Serialization;
-
-namespace BOBKOV.Domain.Entities
+﻿namespace BOBKOV.Domain.Entities
 {
     public class Dish
     {
@@ -16,7 +14,6 @@ namespace BOBKOV.Domain.Entities
         /// </summary> 
         public int CategoryId { get; set; }
 
-        [JsonIgnore]
         public Category? Category { get; set; }
     }
 }

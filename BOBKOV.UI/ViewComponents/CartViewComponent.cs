@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BOBKOV.UI.Extensions;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BOBKOV.UI.ViewComponents
 {
@@ -6,8 +7,8 @@ namespace BOBKOV.UI.ViewComponents
     {
         public IViewComponentResult Invoke()
         {
-            ViewData["total"] = 100.5;
-            return View();
+            var cart = HttpContext.Session.Get<Cart>("cart");
+            return View(cart); ;
         }
     }
 }
